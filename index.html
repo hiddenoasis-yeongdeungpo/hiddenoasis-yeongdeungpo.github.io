@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HIDDEN OASIS — Dessert Cafe</title>
+<meta name="claude:search" content="디저트카페 히든오아시스 영등포점의 원페이지 웹사이트. 스크롤하면 히어로 사진이 액자로 줄어들고 메뉴 사진들이 흩어져 나타나며, 크로플·음료 메뉴와 가격을 탭으로 보고, 주소와 영업시간을 확인할 수 있다. 주황 시그니처 컬러와 크림 배경의 카페 홈페이지.">
+<meta name="description" content="매일 굽는 크로플과 한 잔의 쉼, 디저트 카페 히든 오아시스">
+<meta name="theme-color" content="#F26A1B">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+/* =========================================================
+   HIDDEN OASIS — 원페이지 브랜드 사이트
+   단위: 1281px 이상 1rem = 10px / 1025~1280px 0.78vw / 768px 이하 10px + 모바일 값
+   ========================================================= */
+:root {
+  --bg: #FFF8F1;          /* 기본 배경: 밝은 크림 */
+  --ink: #3A2215;         /* 기본 글자: 짙은 브라운 */
+  --orange: #F26A1B;      /* 시그니처: 주황 */
+  --orange-mid: #E9824A;  /* 버튼·선: 주황 중간톤 */
+  --point: #FF9A3C;       /* 포인트: 밝은 주황 (연혁 숫자) */
+  --dark-1: #2B160A;      /* 어두운 배경 시작 */
+  --dark-2: #0B0503;      /* 어두운 배경 끝 */
+  --header-h: 6.4rem;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 10px; -webkit-text-size-adjust: 100%; }
+@media (max-width: 1280px) and (min-width: 769px) { html { font-size: 0.78vw; } }
+
+body {
+  font-family: "Manrope", "Pretendard", "Noto Sans KR", -apple-system, sans-serif;
+  font-size: 1.8rem; line-height: 1.55; letter-spacing: -0.01em;
+  color: var(--ink); background: var(--dark-2);
+  word-break: keep-all; overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+.wide { padding-left: 10rem; padding-right: 10rem; }
+@media (max-width: 1280px) { .wide { padding-left: 20px; padding-right: 20px; } }
+
+/* ---------- 공통 타이포 ---------- */
+.sec-head { text-align: center; }
+.sec-title { font-size: 3.6rem; font-weight: 600; line-height: 1.4; }
+.sec-desc { font-size: 1.8rem; font-weight: 500; margin-top: 0.89em; opacity: .8; line-height: 1.6; }
+.eyebrow { display: inline-block; font-size: 1.4rem; font-weight: 700; letter-spacing: .18em; color: var(--orange); margin-bottom: 1.2rem; }
+
+/* ---------- 공통 버튼 ---------- */
+.btn {
+  display: inline-flex; align-items: center; gap: 1em;
+  height: 5rem; padding: 0 .9rem 0 2.6rem; border-radius: 999px;
+  background: var(--orange); color: #fff; font-size: 1.6rem; font-weight: 500;
+  border: 1px solid rgba(0,0,0,.08); transition: background .25s, transform .25s;
+}
+.btn:hover { background: #D9570C; }
+.btn .arr { width: 3.2rem; height: 3.2rem; border-radius: 50%; background: #fff; display: grid; place-items: center; color: var(--orange); transition: transform .3s; }
+.btn:hover .arr { transform: rotate(45deg); }
+.btn .arr svg { width: 1.2rem; height: 1.2rem; }
+.btn.ghost { background: rgba(255,255,255,.15); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.btn.ghost:hover { background: rgba(255,255,255,.25); }
+
+/* ---------- 0. 헤더 ---------- */
+.header {
+  position: fixed; top: 30px; left: 50%; transform: translateX(-50%); z-index: 100;
+  width: min(800px, calc(100vw - 24px));
+}
+.cap {
+  position: relative; height: var(--header-h); border-radius: 12px; padding: 0 3.2rem;
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; color: #fff;
+}
+.cap::before { /* 680 → 800 클립 애니메이션되는 배경 */
+  content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: -1;
+  background: rgba(0,0,0,.25); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  clip-path: inset(0 7.5% round 12px); transition: clip-path .6s cubic-bezier(.6,0,.2,1);
+}
+.header.ready .cap::before, .header.open .cap::before { clip-path: inset(0 0 round 12px); }
+.burger { width: 40px; height: 40px; display: flex; flex-direction: column; justify-content: center; gap: 7px; }
+.burger i { display: block; width: 30px; height: 1px; background: #fff; transition: transform .3s, opacity .3s; }
+.header.open .burger i:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+.header.open .burger i:nth-child(2) { opacity: 0; }
+.header.open .burger i:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+.logo { display: flex; align-items: center; gap: 1.6rem; width: 290px; justify-content: center; white-space: nowrap; }
+.logo b { font-size: 2rem; font-weight: 800; letter-spacing: .08em; }
+.logo .bar { width: 1px; height: 2.2rem; background: rgba(255,255,255,.5); }
+.logo small { font-size: 1.2rem; letter-spacing: .14em; opacity: .85; }
+.h-right { justify-self: end; display: flex; gap: 1.2rem; align-items: center; }
+.icon-btn { width: 32px; height: 32px; display: grid; place-items: center; position: relative; }
+.icon-btn svg { width: 22px; height: 22px; }
+.lang-list {
+  position: absolute; top: calc(100% + 24px); right: -20px; width: 72px; padding: 6px 0;
+  background: rgba(0,0,0,.45); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-radius: 8px;
+  opacity: 0; pointer-events: none; transform: translateY(-4px); transition: .25s;
+}
+.lang-list.on { opacity: 1; pointer-events: auto; transform: none; }
+.lang-list a { display: block; text-align: center; font-size: 14px; line-height: 32px; }
+.lang-list a:hover, .lang-list a.cur { color: var(--point); }
+
+.menu-panel {
+  position: absolute; top: calc(100% + 16px); left: 0; right: 0; height: 290px; padding: 20px 24px;
+  border-radius: 12px; color: #fff; background: rgba(0,0,0,.45);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  opacity: 0; visibility: hidden; transform: translateY(-8px); transition: .35s;
+}
+.header.open .menu-panel { opacity: 1; visibility: visible; transform: none; }
+.gnb { display: flex; flex-direction: column; gap: 10px; width: max-content; }
+.gnb > li { list-style: none; position: relative; padding-right: 32px; }
+.gnb a { font-size: 16px; font-weight: 300; line-height: 24px; display: inline-flex; align-items: center; gap: 8px; transition: color .2s; }
+.gnb a:hover { color: var(--point); }
+.gnb .chev { width: 6px; height: 10px; }
+.sub { position: absolute; left: 100%; top: 0; display: flex; flex-direction: column; gap: 10px; opacity: 0; pointer-events: none; transform: translateX(-6px); transition: .25s; width: max-content; }
+.sub li { list-style: none; }
+.has-sub:hover .sub, .has-sub.on .sub { opacity: 1; pointer-events: auto; transform: none; }
+.menu-panel .m-img { position: absolute; top: 20px; right: 24px; width: 350px; height: 250px; border-radius: 8px; object-fit: cover; }
+
+/* ---------- 본문 '종이' ---------- */
+#container {
+  position: relative; z-index: 2; background: var(--bg);
+  border-radius: 0 0 25px 25px; margin-bottom: 100vh; margin-bottom: 100svh;
+}
+
+/* ---------- 1. 히어로 ---------- */
+.hero { position: relative; height: 370vh; }
+.hero-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: var(--bg); }
+.hero-frame { position: absolute; inset: 0; will-change: clip-path; clip-path: inset(0 0 0 0 round 0px); z-index: 2; }
+.hero-frame img { width: 100%; height: 100%; object-fit: cover; transform-origin: 50% 50%; will-change: transform; }
+.hero-frame::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(40,15,0,.6) 0%, rgba(40,15,0,0) 50%); pointer-events: none; }
+.hero-copy { position: absolute; left: 0; right: 0; bottom: 120px; text-align: center; color: #fff; z-index: 3; will-change: opacity, transform; }
+.hero-copy h1 { font-size: 6rem; font-weight: 700; line-height: 1.25; letter-spacing: -0.02em; }
+.hero-copy p { font-size: 2rem; margin-top: 28px; opacity: .92; }
+.frame-text {
+  position: absolute; left: 0; right: 0; text-align: center; z-index: 3; padding: 0 20px;
+  font-size: 1.8rem; font-weight: 500; line-height: 1.44; opacity: 0; transform: translateY(16px);
+  transition: opacity .6s, transform .6s;
+}
+.frame-text.on { opacity: 1; transform: none; }
+.frame-text em { font-style: normal; color: var(--orange); font-weight: 700; }
+.float {
+  position: absolute; z-index: 1;
+  left: calc(var(--l) * 1%); top: calc(var(--t) * 1%); width: calc(var(--w) * 1vw);
+  border-radius: 6px; overflow: hidden; opacity: 0; will-change: transform, opacity;
+  box-shadow: 0 1rem 3rem rgba(80,30,0,.12);
+}
+.float img { width: 100%; height: 100%; object-fit: cover; }
+.float.sq { aspect-ratio: 1 / 1; } .float.pt { aspect-ratio: 3 / 4; } .float.ls { aspect-ratio: 4 / 3; }
+.scroll-hint { position: absolute; bottom: 36px; left: 50%; transform: translateX(-50%); z-index: 3; width: 1px; height: 44px; background: rgba(255,255,255,.35); overflow: hidden; }
+.scroll-hint::after { content: ""; position: absolute; left: 0; top: -50%; width: 100%; height: 50%; background: #fff; animation: hint 1.8s infinite; }
+@keyframes hint { to { top: 100%; } }
+
+/* ---------- 2. 카드 3장 ---------- */
+.cards { padding: 120px 5vw; }
+.cards .sec-head { margin-bottom: 7.2rem; }
+.card-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.v-card {
+  position: relative; aspect-ratio: 7 / 10; border-radius: 10px; overflow: hidden; color: #fff;
+  opacity: 0; transform: translateY(80px); transition: opacity 1s, transform 1s cubic-bezier(.2,.7,.2,1);
+}
+.v-card.in { opacity: 1; transform: none; }
+.v-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s; }
+.v-card:hover img { transform: scale(1.05); }
+.v-card::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(to bottom, rgba(50,18,0,.55), rgba(50,18,0,0) 45%); }
+.v-card .txt { position: absolute; top: 0; left: 0; padding: 40px; z-index: 2; }
+.v-card .no { font-size: 1.4rem; font-weight: 700; letter-spacing: .14em; opacity: .85; }
+.v-card h3 { font-size: 3.2rem; font-weight: 600; line-height: 1.4; margin-top: .6rem; }
+.v-card p { font-size: 1.8rem; font-weight: 500; opacity: .92; }
+
+/* ---------- 3. 브랜드 ---------- */
+.brand { padding-top: 120px; padding-bottom: 120px; text-align: center; }
+.brand-cols {
+  position: relative; max-width: 1262px; margin: 7.2rem auto 0;
+  display: grid; grid-template-columns: 1fr 1fr; align-items: center;
+}
+.brand-cols .line { position: absolute; left: 50%; top: 0; width: 1px; height: 100%; background: var(--orange-mid); transform: scaleY(0); transform-origin: top; transition: transform 1.4s cubic-bezier(.6,0,.2,1); }
+.brand-cols.in .line { transform: scaleY(1); }
+.b-col { padding: 2rem 4rem; display: flex; flex-direction: column; align-items: center; gap: 1.6rem; opacity: 0; transform: translateY(24px); transition: opacity .9s .7s, transform .9s .7s; }
+.brand-cols.in .b-col { opacity: 1; transform: none; }
+.b-col .thumb { width: 16rem; height: 16rem; border-radius: 50%; overflow: hidden; }
+.b-col .thumb img { width: 100%; height: 100%; object-fit: cover; }
+.b-col .mark { font-size: 4.4rem; font-weight: 800; letter-spacing: .06em; color: var(--orange); line-height: 1.1; }
+.b-col .cap-txt { font-size: 1.6rem; opacity: .75; }
+.brand .btn-wrap { margin-top: 8rem; }
+
+/* ---------- 메뉴 ---------- */
+.menu { padding-top: 120px; padding-bottom: 120px; }
+.menu .sec-head { margin-bottom: 4.8rem; }
+.tabs { display: flex; justify-content: center; gap: .8rem; flex-wrap: wrap; margin-bottom: 4.8rem; }
+.tab {
+  height: 4.4rem; padding: 0 2.2rem; border-radius: 999px; font-size: 1.6rem; font-weight: 600;
+  border: 1px solid rgba(58,34,21,.15); transition: .25s; white-space: nowrap;
+}
+.tab:hover { border-color: var(--orange); color: var(--orange); }
+.tab.on { background: var(--orange); border-color: var(--orange); color: #fff; }
+.tab sup { font-size: 1.1rem; margin-left: .3rem; opacity: .7; vertical-align: top; }
+.menu-grid { max-width: 1476px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 3.2rem 2.4rem; }
+.m-item { opacity: 0; transform: translateY(20px); animation: up .6s forwards; }
+@keyframes up { to { opacity: 1; transform: none; } }
+.m-item .ph { aspect-ratio: 4 / 3; border-radius: 10px; overflow: hidden; background: #F7C9A6; }
+.m-item .ph img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s; }
+.m-item:hover .ph img { transform: scale(1.06); }
+.m-item h4 { font-size: 1.8rem; font-weight: 600; margin-top: 1.4rem; }
+.m-item .ph { position: relative; }
+.m-item .no-ph { width: 100%; height: 100%; display: grid; place-items: center; background: linear-gradient(135deg, #F26A1B, #F79A4D); color: rgba(255,255,255,.85); font-weight: 800; letter-spacing: .12em; font-size: 1.4rem; }
+.badge { position: absolute; top: 1rem; left: 1rem; font-style: normal; font-size: 1.2rem; font-weight: 700; padding: .3rem .9rem; border-radius: 999px; background: #fff; color: var(--ink); }
+.badge.new { background: var(--orange); color: #fff; }
+.m-item .desc { font-size: 1.4rem; line-height: 1.5; opacity: .65; margin-top: .4rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.m-item .price { display: block; font-size: 1.7rem; font-weight: 700; color: var(--orange); margin-top: .6rem; font-variant-numeric: tabular-nums; }
+
+/* ---------- 4. 연혁 (스토리) ---------- */
+.history { position: relative; height: 500vh; margin-top: 0; background: linear-gradient(to bottom, var(--dark-1), var(--dark-2)); color: #fff; }
+.h-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.years { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(1920px, 100%); padding: 0 5vw; text-align: center; }
+.y-row { display: flex; align-items: center; justify-content: center; }
+.year { font-size: clamp(40px, 6.77vw, 130px); font-weight: 600; line-height: 1; color: var(--point); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.year.r {
+  color: transparent; -webkit-background-clip: text; background-clip: text;
+  background-image: linear-gradient(90deg, var(--point) 50%, rgba(255,154,60,.12) 50%);
+  background-size: 200% 100%; background-position: 100% 0;
+}
+.y-line { height: 1px; background: rgba(255,255,255,.8); margin: 0 30px; width: 0; flex: none; }
+.y-desc { margin-top: 40px; font-size: 1.8rem; font-weight: 500; color: #FFE9D6; opacity: .9; }
+.y-desc b { color: var(--point); font-weight: 600; }
+.h-cards { position: absolute; left: 50%; top: 0; width: min(860px, 55vw); transform: translate(-50%, 100vh); display: flex; flex-direction: column; gap: 30px; z-index: 2; will-change: transform; }
+.s-card { position: relative; aspect-ratio: 1 / .697; border-radius: 10px; overflow: hidden; background: var(--dark-1); box-shadow: 0 3rem 6rem rgba(0,0,0,.45); }
+.s-card img { width: 100%; height: 100%; object-fit: cover; }
+.s-card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 55%; background: linear-gradient(to bottom, rgba(20,8,2,.75), rgba(20,8,2,0)); z-index: 1; }
+.s-card .txt { position: absolute; top: 0; left: 0; padding: 40px; z-index: 2; }
+.s-card h3 { font-size: 3.2rem; font-weight: 600; line-height: 1.4; }
+.s-card p { font-size: 1.8rem; opacity: .85; }
+.s-card .btn { position: absolute; right: 30px; bottom: 30px; z-index: 2; opacity: 0; transform: translateY(10px); transition: .35s; }
+.s-card:hover .btn { opacity: 1; transform: none; }
+@media (hover: none) { .s-card .btn { display: none; } }
+
+/* ---------- 5. 숫자 ---------- */
+.numbers { position: relative; padding-top: 190px; padding-bottom: 190px; text-align: center; border-radius: 0 0 25px 25px; overflow: hidden; }
+
+/* ---------- 매장 안내 ---------- */
+.store { padding-top: 120px; padding-bottom: 140px; }
+.store-box { max-width: 1262px; margin: 7.2rem auto 0; display: grid; grid-template-columns: 1.1fr 1fr; gap: 5.6rem; align-items: center; }
+.store-ph { border-radius: 12px; overflow: hidden; aspect-ratio: 4 / 3; }
+.store-ph img { width: 100%; height: 100%; object-fit: cover; }
+.store-info h3 { font-size: 2.8rem; font-weight: 700; line-height: 1.35; }
+.store-info dl { margin-top: 2.8rem; border-top: 1px solid rgba(58,34,21,.15); }
+.store-info dl div { display: flex; gap: 2rem; padding: 1.6rem 0; border-bottom: 1px solid rgba(58,34,21,.1); }
+.store-info dt { width: 9rem; flex: none; font-size: 1.5rem; font-weight: 700; color: var(--orange); padding-top: .2rem; }
+.store-info dd { font-size: 1.7rem; line-height: 1.6; }
+.store-info dd a { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.store-btns { display: flex; flex-wrap: wrap; gap: 1.2rem; margin-top: 3.2rem; }
+.btn.line { background: transparent; color: var(--orange); border-color: var(--orange); }
+.btn.line .arr { background: var(--orange); color: #fff; }
+.btn.line:hover { background: rgba(242,106,27,.08); }
+html { scroll-padding-top: 110px; }
+.numbers .bg { position: absolute; inset: 0; z-index: 0; }
+.numbers .bg img { width: 100%; height: 100%; object-fit: cover; object-position: center 70%; }
+.numbers .bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, var(--bg) 0%, rgba(255,248,241,.9) 35%, rgba(255,248,241,.45) 80%, rgba(255,248,241,.3) 100%); }
+.numbers > *:not(.bg) { position: relative; z-index: 1; }
+.numbers .btn-wrap { margin-top: 5.2rem; }
+.num-row { max-width: 1476px; margin: 8rem auto 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.num-card { padding: 36px 30px; border-radius: 10px; background: rgba(255,255,255,.65); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); text-align: left; }
+.num-card h4 { font-size: 2rem; font-weight: 500; }
+.num-card .val { display: flex; align-items: flex-end; margin-top: 1.6rem; }
+.num-card .n { font-size: 9rem; font-weight: 700; line-height: 1; color: var(--orange); font-variant-numeric: tabular-nums; }
+.num-card .plus { font-size: 7.2rem; font-weight: 300; line-height: 1; color: var(--orange); }
+.num-card .unit { font-size: 1.8rem; font-weight: 500; margin-left: .7em; padding-bottom: .5rem; }
+
+/* ---------- 6. 푸터 ---------- */
+.footer { position: fixed; left: 0; bottom: 0; width: 100%; height: 100vh; height: 100svh; z-index: 1; color: #fff; overflow: hidden; }
+.footer .bg { position: absolute; inset: 0; }
+.footer .bg img { width: 100%; height: 100%; object-fit: cover; }
+.footer .bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(35,12,0,.72), rgba(15,5,0,.9)); }
+.footer { display: flex; align-items: center; }
+.f-inner { position: relative; width: 100%; height: 100%; max-height: 850px; padding: 140px 100px 50px; display: flex; flex-direction: column; justify-content: space-between; }
+.f-copy { font-size: 4.2rem; font-weight: 500; line-height: 1.2; }
+.f-top .btn { margin-top: 38px; }
+.to-top { position: absolute; top: 140px; right: 100px; width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(255,255,255,.4); display: grid; place-items: center; transition: background .25s; }
+.to-top:hover { background: rgba(255,255,255,.15); }
+.to-top svg { width: 18px; height: 18px; }
+.f-info { font-size: 1.5rem; line-height: 1.7; margin-top: 3.2rem; display: grid; gap: .4rem; }
+.f-info div { display: flex; gap: 1.6rem; } .f-info dt { width: 6.4rem; flex: none; opacity: .6; } .f-info dd { opacity: .92; }
+.f-info a { text-decoration: underline; text-underline-offset: 3px; }
+.wordmark { width: 100%; max-width: 1398px; margin: 0 auto; display: block; fill: #fff; }
+.copy { display: flex; justify-content: space-between; font-size: 14px; opacity: .7; margin-top: 40px; }
+
+/* ---------- 태블릿 (769~1024) ---------- */
+@media (max-width: 1024px) {
+  :root { --header-h: 40px; }
+  .cap { padding: 0 16px; }
+  .logo { width: 145px; gap: 8px; } .logo b { font-size: 14px; } .logo small, .logo .bar { display: none; }
+  .icon-btn svg { width: 20px; height: 20px; }
+  .menu-panel { height: auto; } .menu-panel .m-img { display: none; }
+  .sub { position: static; opacity: 1; transform: none; pointer-events: auto; padding: 8px 0 0 16px; display: none; }
+  .has-sub.on .sub { display: flex; }
+  .btn { height: 44px; }
+  .menu-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* ---------- 모바일 (≤768) ---------- */
+@media (max-width: 768px) {
+  html { font-size: 10px; }
+  :root { --header-h: 52px; }
+  .header { top: 12px; }
+  .cap { padding: 0 12px; }
+  .logo { width: auto; } .logo b { font-size: 15px; }
+  .icon-btn { width: 28px; height: 28px; }
+  .burger { width: 32px; } .burger i { width: 24px; }
+  .menu-panel { padding: 20px; }
+  .gnb a { font-size: 15px; } .sub a { font-size: 12px; }
+
+  .sec-title { font-size: 24px; } .sec-desc { font-size: 14px; }
+  .eyebrow { font-size: 11px; }
+  .btn { height: 44px; font-size: 14px; padding-left: 20px; }
+  .btn .arr { width: 28px; height: 28px; }
+
+  .hero { height: 330vh; }
+  .hero-copy { bottom: 96px; padding: 0 20px; } .hero-copy h1 { font-size: 32px; } .hero-copy p { font-size: 14px; margin-top: 16px; }
+  .frame-text { font-size: 14px; }
+  .float { left: calc(var(--ml) * 1%); top: calc(var(--mt) * 1%); width: calc(var(--mw) * 1vw); }
+
+  .cards { padding: 60px 20px; } .cards .sec-head { margin-bottom: 32px; }
+  .card-row { grid-template-columns: 1fr; gap: 20px; }
+  .v-card .txt { padding: 24px; } .v-card h3 { font-size: 24px; } .v-card p { font-size: 14px; } .v-card .no { font-size: 11px; }
+
+  .brand { padding-top: 0; padding-bottom: 88px; }
+  .brand-cols { grid-template-columns: 1fr; margin-top: 40px; justify-items: center; }
+  .brand-cols .line { left: 50%; top: 50%; width: 238px; height: 1px; transform: translateX(-50%) scaleX(0); transform-origin: left; }
+  .brand-cols.in .line { transform: translateX(-50%) scaleX(1); }
+  .b-col { width: 238px; padding: 28px 0; }
+  .b-col .thumb { width: 96px; height: 96px; } .b-col .mark { font-size: 28px; } .b-col .cap-txt { font-size: 13px; }
+  .brand .btn-wrap { margin-top: 24px; }
+
+  .menu { padding-top: 60px; padding-bottom: 60px; } .menu .sec-head { margin-bottom: 28px; }
+  .tabs { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; margin: 0 -20px 28px; padding: 0 20px; scrollbar-width: none; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab { height: 38px; font-size: 13px; padding: 0 16px; }
+  .menu-grid { grid-template-columns: repeat(2, 1fr); gap: 24px 12px; }
+  .m-item h4 { font-size: 14px; margin-top: 8px; line-height: 1.4; } .m-item .desc { font-size: 12px; } .m-item .price { font-size: 14px; } .badge { font-size: 10px; top: 6px; left: 6px; }
+
+  .history { height: 450vh; }
+  .year { font-size: 40px; } .y-line { margin: 0 15px; }
+  .y-desc { display: none; }
+  .h-cards { width: calc(100% - 32px); gap: 20px; }
+  .s-card::before { top: auto; bottom: 0; height: 65%; background: linear-gradient(to top, rgba(20,8,2,.8), rgba(20,8,2,0)); }
+  .s-card .txt { top: auto; bottom: 40px; padding: 0 20px; }
+  .s-card h3 { font-size: 20px; } .s-card p { font-size: 13px; }
+  .s-card .btn { display: none; }
+
+  .numbers { padding: 60px 40px !important; }
+  .num-row { grid-template-columns: 1fr; gap: 16px; margin-top: 40px; }
+  .num-card { padding: 20px 16px; border-radius: 5px; }
+  .num-card h4 { font-size: 14px; } .num-card .n { font-size: 45px; } .num-card .plus { font-size: 36px; } .num-card .unit { font-size: 13px; padding-bottom: 3px; }
+  .numbers .btn-wrap { margin-top: 24px; }
+
+  .store { padding-top: 60px; padding-bottom: 72px; }
+  .store-box { grid-template-columns: 1fr; gap: 24px; margin-top: 32px; }
+  .store-info h3 { font-size: 19px; }
+  .store-info dl { margin-top: 16px; }
+  .store-info dl div { gap: 12px; padding: 12px 0; }
+  .store-info dt { width: 72px; font-size: 12px; } .store-info dd { font-size: 14px; }
+  .store-btns { margin-top: 20px; gap: 8px; } .store-btns .btn { flex: 1 1 auto; justify-content: space-between; }
+  html { scroll-padding-top: 76px; }
+
+  .f-inner { max-height: 420px; padding: 80px 20px 24px; }
+  .f-copy { font-size: 19px; }
+  .f-top .btn { margin-top: 20px; }
+  .to-top { display: none; }
+  .f-info { font-size: 12px; margin-top: 20px; } .f-info div { gap: 10px; } .f-info dt { width: 48px; }
+  .wordmark { max-width: 330px; margin: 64px 0 0; }
+  .copy { font-size: 10px; margin-top: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- 0. 헤더 -->
+<header class="header" id="header">
+  <div class="cap">
+    <button class="burger" id="burger" aria-label="메뉴 열기" aria-expanded="false"><i></i><i></i><i></i></button>
+    <a href="#top" class="logo" aria-label="HIDDEN OASIS 홈"><b>HIDDEN OASIS</b><span class="bar"></span><small>DESSERT CAFE</small></a>
+    <div class="h-right">
+      <a class="icon-btn" href="https://map.naver.com/p/search/%ED%9E%88%EB%93%A0%EC%98%A4%EC%95%84%EC%8B%9C%EC%8A%A4%20%EC%98%81%EB%93%B1%ED%8F%AC%EC%A0%90" target="_blank" rel="noopener" aria-label="네이버 지도에서 매장 보기" title="네이버 지도">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 21.5s-7-6.2-7-11.8a7 7 0 0 1 14 0c0 5.6-7 11.8-7 11.8z"/><circle cx="12" cy="9.7" r="2.6"/></svg>
+      </a>
+      <a class="icon-btn" href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="인스타그램">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r=".9" fill="currentColor"/></svg>
+      </a>
+    </div>
+  </div>
+  <nav class="menu-panel" aria-label="사이트 메뉴">
+    <ul class="gnb">
+      <li><a href="#cards">브랜드 소개</a></li>
+      <li class="has-sub"><a href="#menu" data-sub>메뉴 <svg class="chev" viewBox="0 0 6 10" fill="none" stroke="currentColor"><path d="M1 1l4 4-4 4"/></svg></a>
+        <ul class="sub">
+          <li><a href="#menu" data-tab="croffle">크로플 · 뚱크로플</a></li>
+          <li><a href="#menu" data-tab="coffee">커피 · 라떼</a></li>
+          <li><a href="#menu" data-tab="ade">주스 · 에이드 · 스무디</a></li>
+          <li><a href="#menu" data-tab="tea">차</a></li>
+          <li><a href="#menu" data-tab="side">토스트 · 사이드</a></li>
+        </ul>
+      </li>
+      <li><a href="#store">매장 · 문의</a></li>
+    </ul>
+    <img class="m-img" src="img/t/m22.jpg" alt="" loading="lazy">
+  </nav>
+</header>
+
+<div id="container">
+
+  <!-- 1. 히어로 -->
+  <section class="hero" id="top">
+    <div class="hero-stage" id="heroStage">
+      <div class="hero-frame" id="heroFrame">
+        <img src="img/m22.jpg" alt="히든 오아시스의 크로플과 음료">
+      </div>
+      <div class="hero-copy" id="heroCopy">
+        <h1>Hidden in Every Bite,<br>Oasis in Every Sip</h1>
+        <p>매일 아침 버터를 접어 굽는 크로플과<br>한 잔의 쉼이 기다리는 곳</p>
+      </div>
+      <div class="scroll-hint" id="scrollHint"></div>
+      <p class="frame-text" id="frameText">바쁜 하루 사이에 숨어 있는 작은 오아시스.<br>바삭하게 구운 크로플 한 조각, 시원한 음료 한 잔이면<br><em>잠깐의 쉼</em>이 충분해집니다.</p>
+
+      <!-- 흩어지는 사진 11장 : --l/--t/--w 데스크톱, --ml/--mt/--mw 모바일, data-s 떠오르는 속도 -->
+      <figure class="float sq" data-s="1.1" style="--l:2;--t:9;--w:12;--ml:-4;--mt:12;--mw:26"><img src="img/t/m05.jpg" alt="" loading="lazy"></figure>
+      <figure class="float ls" data-s="0.7" style="--l:16;--t:24;--w:10;--ml:26;--mt:6;--mw:22"><img src="img/t/m49.jpg" alt="" loading="lazy"></figure>
+      <figure class="float pt" data-s="1.4" style="--l:-3;--t:44;--w:14;--ml:70;--mt:9;--mw:30"><img src="img/t/m46.jpg" alt="" loading="lazy"></figure>
+      <figure class="float sq" data-s="0.9" style="--l:11;--t:70;--w:11;--ml:50;--mt:20;--mw:18"><img src="img/t/m52.jpg" alt="" loading="lazy"></figure>
+      <figure class="float pt" data-s="1.6" style="--l:23;--t:76;--w:7;--ml:4;--mt:23;--mw:18"><img src="img/t/m15.jpg" alt="" loading="lazy"></figure>
+      <figure class="float ls" data-s="0.8" style="--l:75;--t:7;--w:11;--ml:4;--mt:71;--mw:26"><img src="img/t/m13.jpg" alt="" loading="lazy"></figure>
+      <figure class="float pt" data-s="1.2" style="--l:88;--t:20;--w:13;--ml:36;--mt:78;--mw:20"><img src="img/t/m26.jpg" alt="" loading="lazy"></figure>
+      <figure class="float sq" data-s="1.8" style="--l:73;--t:42;--w:8;--ml:70;--mt:70;--mw:26"><img src="img/t/m17.jpg" alt="" loading="lazy"></figure>
+      <figure class="float ls" data-s="1.0" style="--l:86;--t:60;--w:16;--ml:60;--mt:83;--mw:26"><img src="img/t/m55.jpg" alt="" loading="lazy"></figure>
+      <figure class="float sq" data-s="1.3" style="--l:71;--t:79;--w:10;--ml:-6;--mt:84;--mw:28"><img src="img/t/m31.jpg" alt="" loading="lazy"></figure>
+      <figure class="float ls" data-s="0.6" style="--l:44;--t:85;--w:11;--ml:84;--mt:34;--mw:18"><img src="img/t/m11.jpg" alt="" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <!-- 2. 카드 3장 -->
+  <section class="cards" id="cards">
+    <div class="sec-head">
+      <span class="eyebrow">OUR VALUE</span>
+      <h2 class="sec-title">오아시스를 만드는 세 가지</h2>
+      <p class="sec-desc">반죽, 재료, 그리고 한 잔의 온도까지 매일 같은 마음으로 준비합니다.</p>
+    </div>
+    <div class="card-row">
+      <article class="v-card" data-d="1">
+        <img src="img/m12.jpg" alt="순우유 뚱크로플" loading="lazy">
+        <div class="txt"><span class="no">01 · BAKE</span><h3>매일 굽는 크로플</h3><p>버터를 겹겹이 접어 그날 굽습니다</p></div>
+      </article>
+      <article class="v-card" data-d="0">
+        <img src="img/m55.jpg" alt="베리베리굿 크로플박스" loading="lazy">
+        <div class="txt"><span class="no">02 · FRESH</span><h3>제철의 재료</h3><p>과일과 크림은 아끼지 않고 듬뿍</p></div>
+      </article>
+      <article class="v-card" data-d="1">
+        <img src="img/m39.jpg" alt="제주 유기농 말차라떼" loading="lazy">
+        <div class="txt"><span class="no">03 · SIP</span><h3>한 잔의 쉼</h3><p>제주 말차부터 마리아쥬 프레르 티까지</p></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 3. 브랜드 2단 -->
+  <section class="brand wide" id="brand">
+    <div class="sec-head">
+      <span class="eyebrow">CROFFLE &amp; DRINK</span>
+      <h2 class="sec-title">바삭한 한 입, 시원한 한 모금</h2>
+      <p class="sec-desc">크로플과 음료, 두 가지로 완성되는 히든 오아시스의 디저트 타임</p>
+    </div>
+    <div class="brand-cols" id="brandCols">
+      <span class="line"></span>
+      <div class="b-col">
+        <div class="thumb"><img src="img/t/m51.jpg" alt="초코캐러멜 크로플" loading="lazy"></div>
+        <strong class="mark">CROFFLE</strong>
+        <span class="cap-txt">크로플 · 뚱크로플 · 크로플 박스</span>
+      </div>
+      <div class="b-col">
+        <div class="thumb"><img src="img/t/m31.jpg" alt="생초코 다이브 라떼" loading="lazy"></div>
+        <strong class="mark">DRINK</strong>
+        <span class="cap-txt">커피 · 라떼 · 에이드 · 스무디 · 차</span>
+      </div>
+    </div>
+    <div class="btn-wrap"><a class="btn" href="#menu">전체 메뉴 보기 <span class="arr"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 10L10 2M4 2h6v6"/></svg></span></a></div>
+  </section>
+
+  <!-- 메뉴 -->
+  <section class="menu wide" id="menu">
+    <div class="sec-head">
+      <span class="eyebrow">MENU</span>
+      <h2 class="sec-title">오늘의 오아시스를 골라보세요</h2>
+      <p class="sec-desc">영등포점 메뉴판 기준 · 가격은 매장 사정에 따라 달라질 수 있어요</p>
+    </div>
+    <div class="tabs" id="tabs" role="tablist"></div>
+    <div class="menu-grid" id="menuGrid"></div>
+  </section>
+
+  <!-- 4. 연혁 → 크로플 이야기 -->
+  <section class="history" id="history">
+    <div class="h-stage" id="hStage">
+      <div class="years">
+        <div class="y-row">
+          <span class="year l" id="yL">01</span>
+          <span class="y-line" id="yLine"></span>
+          <span class="year r" id="yR">14</span>
+        </div>
+        <p class="y-desc">버터 한 조각에서 시작해 <b>14가지 크로플</b>이 되기까지</p>
+      </div>
+      <div class="h-cards" id="hCards">
+        <article class="s-card">
+          <img src="img/m54.jpg" alt="버터스틱 크로플 박스" loading="lazy">
+          <div class="txt"><h3>버터를 접는 시간</h3><p>겹겹이 접은 반죽이 바삭한 결을 만듭니다</p></div>
+          <a class="btn ghost" href="#menu" data-tab="croffle">자세히 보기 <span class="arr"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 10L10 2M4 2h6v6"/></svg></span></a>
+        </article>
+        <article class="s-card">
+          <img src="img/m13.jpg" alt="크림브륄레 뚱크로플" loading="lazy">
+          <div class="txt"><h3>더 두툼하게, 뚱크로플</h3><p>크림을 가득 채운 두 배 두께의 크로플</p></div>
+          <a class="btn ghost" href="#menu" data-tab="thick">자세히 보기 <span class="arr"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 10L10 2M4 2h6v6"/></svg></span></a>
+        </article>
+        <article class="s-card">
+          <img src="img/m18.jpg" alt="히든 오아시스 패키지" loading="lazy">
+          <div class="txt"><h3>오아시스를 담은 박스</h3><p>어디서든 열어보는 작은 쉼, 크로플 박스</p></div>
+          <a class="btn ghost" href="#menu" data-tab="croffle">자세히 보기 <span class="arr"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 10L10 2M4 2h6v6"/></svg></span></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. 숫자 -->
+  <section class="numbers wide" id="numbers">
+    <div class="bg"><img src="img/m21.jpg" alt="" loading="lazy"></div>
+    <div class="sec-head">
+      <span class="eyebrow">IN NUMBERS</span>
+      <h2 class="sec-title">숫자로 보는 히든 오아시스</h2>
+      <p class="sec-desc">고르는 즐거움까지 디저트의 일부라고 생각합니다.</p>
+    </div>
+    <div class="btn-wrap"><a class="btn" href="#menu">메뉴 고르러 가기 <span class="arr"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 10L10 2M4 2h6v6"/></svg></span></a></div>
+    <div class="num-row">
+      <div class="num-card"><h4>전체 메뉴</h4><div class="val"><span class="n" data-to="47">0</span><span class="unit">종</span></div></div>
+      <div class="num-card"><h4>크로플 · 뚱크로플</h4><div class="val"><span class="n" data-to="14">0</span><span class="unit">종</span></div></div>
+      <div class="num-card"><h4>음료 라인업</h4><div class="val"><span class="n" data-to="28">0</span><span class="unit">종</span></div></div>
+    </div>
+  </section>
+
+  <!-- 매장 안내 -->
+  <section class="store wide" id="store">
+    <div class="sec-head">
+      <span class="eyebrow">VISIT US</span>
+      <h2 class="sec-title">매장 안내</h2>
+      <p class="sec-desc">영등포역 1번 출구에서 걸어서 약 2분, 히든오아시스 영등포점</p>
+    </div>
+    <div class="store-box">
+      <div class="store-ph"><img src="img/m22.jpg" alt="히든오아시스 영등포점의 크로플과 음료" loading="lazy"></div>
+      <div class="store-info">
+        <h3>디저트카페 히든오아시스 영등포점</h3>
+        <dl>
+          <div><dt>주소</dt><dd>서울 영등포구 영신로20길 10-1 1층</dd></div>
+          <div><dt>찾아오는 길</dt><dd>영등포역 1번 출구에서 146m. 출구를 나와 영등포공원 방향으로 직진, 영등포역 파출소를 지나 영신로20길로 들어오세요.</dd></div>
+          <div><dt>주변</dt><dd>롯데백화점 · 롯데시네마 · 영등포공원</dd></div>
+          <div><dt>영업시간</dt><dd>매일 11:00 – 다음 날 01:00</dd></div>
+          <div><dt>전화</dt><dd><a href="tel:070-7510-7474">070-7510-7474</a></dd></div>
+          <div><dt>이용</dt><dd>매장 · 포장 · 네이버 예약/주문</dd></div>
+        </dl>
+        <div class="store-btns">
+          <a class="btn" href="https://map.naver.com/p/search/%ED%9E%88%EB%93%A0%EC%98%A4%EC%95%84%EC%8B%9C%EC%8A%A4%20%EC%98%81%EB%93%B1%ED%8F%AC%EC%A0%90" target="_blank" rel="noopener">네이버 지도 · 예약 <span class="arr"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 10L10 2M4 2h6v6"/></svg></span></a>
+          <a class="btn line" href="tel:070-7510-7474">전화 문의 <span class="arr"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 10L10 2M4 2h6v6"/></svg></span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /#container -->
+
+<!-- 6. 푸터 -->
+<footer class="footer" id="contact">
+  <div class="bg"><img src="img/m18.jpg" alt="" loading="lazy"></div>
+  <div class="f-inner">
+    <div class="f-top">
+      <p class="f-copy">영등포역 1번 출구에서 걸어서 2분,<br>히든오아시스 영등포점에서 만나요</p>
+      <a class="btn ghost" href="https://map.naver.com/p/search/%ED%9E%88%EB%93%A0%EC%98%A4%EC%95%84%EC%8B%9C%EC%8A%A4%20%EC%98%81%EB%93%B1%ED%8F%AC%EC%A0%90" target="_blank" rel="noopener">네이버 지도에서 보기 <span class="arr"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 10L10 2M4 2h6v6"/></svg></span></a>
+      <dl class="f-info">
+        <div><dt>주소</dt><dd>서울 영등포구 영신로20길 10-1 1층 (영등포역 1번 출구에서 146m)</dd></div>
+        <div><dt>영업시간</dt><dd>매일 11:00 – 다음 날 01:00</dd></div>
+        <div><dt>전화</dt><dd><a href="tel:070-7510-7474">070-7510-7474</a></dd></div>
+      </dl>
+    </div>
+    <button class="to-top" id="toTop" aria-label="맨 위로"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 16V2M3 8l6-6 6 6"/></svg></button>
+    <div class="f-bottom">
+      <svg class="wordmark" viewBox="0 0 1398 170" aria-label="HIDDEN OASIS"><text x="0" y="140" textLength="1398" lengthAdjust="spacingAndGlyphs" font-family="Manrope, sans-serif" font-weight="800" font-size="180">HIDDEN OASIS</text></svg>
+      <div class="copy"><span>© 2026 디저트카페 히든오아시스 영등포점. All rights reserved.</span><a href="#">Admin</a></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* HIDDEN OASIS — 스크롤 연출 & 메뉴 */
+(() => {
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const ease = t => 1 - Math.pow(1 - t, 3);
+  const isMobile = () => window.innerWidth <= 768;
+
+  /* ---------- 메뉴 데이터 : [사진, 메뉴명, 가격, 설명, 뱃지] (영등포점 메뉴판 기준) ---------- */
+  const MENU = {
+    croffle: { label: '크로플', items: [
+      ['m52','흑당크로플',3500,'짙은 버터향 크로플에 깊은 맛의 흑당 코팅','대표'],
+      ['m51','초코캐러멜 크로플',5000,'프리미엄 캐러멜, 초코소스에 초코블로섬까지, 초코파티!'],
+      ['m50','연유인절미 크로플',5000,'진한 연유, 인절미떡 토핑에 고소한 콩가루까지 인절미 크로플','대표'],
+      ['m49','어니언 체다치즈 크로플',5000,'어니언 체다 치즈 소스, 체다치즈 토핑을 얹은 단짠단짠 조화 인기폭발 크로플'],
+      ['m47','더블카야잼 크로플',5000,'그린카야와 브라운카야를 더블로! 카야잼의 진수를 느낄 수 있는 크로플','대표'],
+      ['m48','마시멜로우스모어 크로플',5000,'노릇하게 구운 마시멜로우에 초코까지 토핑해 부드럽고 달콤한 맛'],
+      ['m55','베리베리굿 크로플박스',7000,'입안 가득 새콤달콤하고 시원한 식감의 크로플 박스','신규']]},
+    thick: { label: '뚱크로플', items: [
+      ['m13','크림브륄레 뚱크로플',7000,'히든오아시스 시그니처. 흑당 설탕 코팅에 부드러운 커스터드 크림이 입안 가득!','대표'],
+      ['m07','구름에 사과퐁당 뚱크로플',7000,'구름 같이 부드러운 특제 생크림에 과육이 가득한 애플시나몬 잼까지!','대표'],
+      ['m08','누텔라초코크림 뚱크로플',7000,'악마의 잼, 누텔라 크림에 초코크런키의 바삭함까지 더해 아주 찐~한 초코맛'],
+      ['p01','뽀또치즈크림 뚱크로플',7000,'뽀또보다 더 맛있다~ 꾸덕한 치즈뽀또 크림을 한 가득 퍼먹는 기분'],
+      ['m09','레몬크림 뚱크로플',7000,'레몬 제스트로 싱그러운 향이 가득한 레몬크림 크로플'],
+      ['m12','순 우유 뚱크로플',7000,'눈 내린듯 새하얀, 고소하고 부드러운 우유 크림! 중독되도 책임 못집니다','신규'],
+      ['m11','맛있구마 뚱크로플',7000,'고구마 덕후들은 망설이지 마세요! 노란 고구마필링과 수제 생크림의 만남','신규']]},
+    coffee: { label: '커피 · 라떼', items: [
+      ['m34','아메리카노',4500],['m20','바닐라 라떼',5500],
+      ['m42','카페라떼',5000,'라떼 맛집이라고 불리는 이유, 꼬소꼬소 라떼 맛보세요.'],
+      ['m46','콜드브루',5500],['m59','토피넛 라떼',5500],['m44','캐러멜 라떼',5500],['m43','카페모카',5500],
+      ['m05','딸기 바나나 우유',5800],['m58','크리미 밀크티',5800],
+      ['m39','제주 유기농 말차 우유',5800],['m31','생초코 다이브 라떼',5800]]},
+    ade: { label: '주스, 에이드, 스무디', items: [
+      ['m33','친할머니 수박주스',7000,'친할머니가 만들어주시던 바로 그 맛! 깊고 진한 수박주스','대표'],
+      ['m24','복숭아 아이스티',4500],['m19','미숫가루',5800],['m23','나주 배 스무디',5800],
+      ['m26','블루하와이안 레몬에이드',5800],['m15','레드 자몽 에이드',5800],['','제주 한라봉 에이드',5800],
+      ['m32','샤인머스캣 청포도 에이드',5800],['m62','플레인 요거트스무디',5800],
+      ['m25','블루베리 요거트스무디',5800],['m36','애플망고 요거트스무디',5800]]},
+    tea: { label: '차', items: [
+      ['m61','플라워 바닐라',6800,'티벳꽃, 과일향'],['m60','페퍼민트 허브',6800,'박하, 산뜻함'],
+      ['m38','얼그레이 블루',6800,'베르가못, 블루베리'],['m45','캐모마일 애플',6800,'숙면, 심신안정'],
+      ['m17','루이보스 베리',6800,'꽃향, 루이보스(디카페인)'],['m66','히비스커스 오렌지',6800,'히비스커스']]},
+    side: { label: '토스트 · 사이드', items: [
+      ['m30','카야버터 통호밀 토스트',4000],['m30','카야버터 치즈 통호밀 토스트',4500],
+      ['m54','버터스틱박스',7000],
+      ['m27','호로록 떡볶이',6500,'쫄깃한 떡과 만두가 매콤하게 어우러진 중독성 강한 떡볶이 🌶'],
+      ['m28','호로록 짜장떡볶이',6500,'달콤짭짤 짜장 소스에 만두와 떡이 어우러진 별미 떡볶이']]},
+  };
+  const won = n => n.toLocaleString('ko-KR') + '원';
+
+  const tabsEl = $('#tabs'), gridEl = $('#menuGrid');
+  tabsEl.innerHTML = Object.entries(MENU).map(([k, v]) =>
+    `<button class="tab" role="tab" data-key="${k}">${v.label}<sup>${v.items.length}</sup></button>`).join('');
+
+  function showTab(key) {
+    $$('.tab', tabsEl).forEach(t => { const on = t.dataset.key === key; t.classList.toggle('on', on); t.setAttribute('aria-selected', on); });
+    gridEl.innerHTML = MENU[key].items.map(([img, name, price, desc, tag], i) => `
+      <div class="m-item" style="animation-delay:${Math.min(i, 12) * 40}ms">
+        <div class="ph">${img ? `<img src="img/t/${img}.jpg" alt="${name}" loading="lazy">` : `<div class="no-ph">HIDDEN OASIS</div>`}${tag ? `<em class="badge ${tag === '신규' ? 'new' : ''}">${tag}</em>` : ''}</div>
+        <h4>${name}</h4>
+        ${desc ? `<p class="desc">${desc}</p>` : ''}
+        <b class="price">${won(price)}</b>
+      </div>`).join('');
+    const active = $(`.tab[data-key="${key}"]`, tabsEl);
+    if (active && isMobile()) tabsEl.scrollTo({ left: active.offsetLeft - 20, behavior: 'smooth' });
+  }
+  tabsEl.addEventListener('click', e => { const b = e.target.closest('.tab'); if (b) showTab(b.dataset.key); });
+  showTab('croffle');
+
+  // data-tab 링크(헤더 하위메뉴, 스토리 카드)로 해당 탭 열기
+  document.addEventListener('click', e => {
+    const a = e.target.closest('[data-tab]');
+    if (a) showTab(a.dataset.tab);
+  });
+
+  /* ---------- 헤더 ---------- */
+  const header = $('#header'), burger = $('#burger');
+  requestAnimationFrame(() => setTimeout(() => header.classList.add('ready'), 300));
+  burger.addEventListener('click', () => {
+    const open = header.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open);
+  });
+  $$('.menu-panel a').forEach(a => a.addEventListener('click', e => {
+    if (a.hasAttribute('data-sub') && window.innerWidth <= 1024) { e.preventDefault(); a.parentElement.classList.toggle('on'); return; }
+    header.classList.remove('open'); burger.setAttribute('aria-expanded', false);
+  }));
+  document.addEventListener('click', e => {
+    if (!header.contains(e.target)) { header.classList.remove('open'); burger.setAttribute('aria-expanded', false); }
+  });
+  $('#toTop').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  /* ---------- 등장 연출 (IntersectionObserver) ---------- */
+  const io = new IntersectionObserver(entries => entries.forEach(en => {
+    if (!en.isIntersecting) return;
+    const el = en.target;
+    if (el.classList.contains('v-card')) el.style.transitionDelay = (isMobile() ? 0 : el.dataset.d * 0.18) + 's';
+    el.classList.add('in');
+    if (el.classList.contains('num-card')) countUp($('.n', el));
+    io.unobserve(el);
+  }), { threshold: 0.25 });
+  $$('.v-card, #brandCols, .num-card').forEach(el => io.observe(el));
+
+  function countUp(el) {
+    const to = +el.dataset.to, dur = 1600, t0 = performance.now();
+    const step = now => { const t = clamp((now - t0) / dur); el.textContent = Math.round(ease(t) * to); if (t < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }
+
+  /* ---------- 히어로: 풀스크린 → 액자 → 흩어진 사진 ---------- */
+  const hero = $('#top'), frame = $('#heroFrame'), frameImg = $('img', frame);
+  const copy = $('#heroCopy'), fText = $('#frameText'), hint = $('#scrollHint');
+  const floats = $$('.float');
+
+  function sectionProgress(sec) {
+    const r = sec.getBoundingClientRect();
+    const total = sec.offsetHeight - window.innerHeight;
+    return clamp(-r.top / total);
+  }
+
+  function updateHero() {
+    const vw = window.innerWidth, vh = window.innerHeight;
+    const p = sectionProgress(hero);
+    // 1) 축소 (0 ~ 0.35)
+    const t = ease(clamp(p / 0.35));
+    const fw = vw * (isMobile() ? 0.78 : 0.41), fh = fw * 9 / 16;
+    const cy = vh * (isMobile() ? 0.42 : 0.44);
+    const top = (cy - fh / 2) * t, bottom = (vh - cy - fh / 2) * t, side = ((vw - fw) / 2) * t;
+    frame.style.clipPath = `inset(${top}px ${side}px ${bottom}px ${side}px round ${12 * t}px)`;
+    frameImg.style.transform = `scale(${1 + 0.12 * t})`;
+    copy.style.opacity = 1 - clamp(t * 2.2);
+    copy.style.transform = `translateY(${-40 * t}px)`;
+    hint.style.opacity = 1 - clamp(t * 4);
+    fText.style.top = (cy + fh / 2 + (isMobile() ? 18 : 28)) + 'px';
+    fText.classList.toggle('on', t > 0.75);
+    // 2) 흩어진 사진 (0.25 ~ 1)
+    const q = clamp((p - 0.25) / 0.75);
+    floats.forEach((f, i) => {
+      const s = +f.dataset.s;
+      const local = clamp(q * 1.25 - i * 0.025);
+      const y = (1 - ease(local)) * vh * 0.9 * s - q * 60 * s;
+      f.style.transform = `translate3d(0, ${y}px, 0)`;
+      f.style.opacity = clamp(local * 3);
+    });
+  }
+
+  /* ---------- 스토리: 숫자 벌어짐 + 카드 위로 지나감 ---------- */
+  const hist = $('#history'), yLine = $('#yLine'), yR = $('#yR'), hCards = $('#hCards');
+  function updateHistory() {
+    const vw = window.innerWidth, vh = window.innerHeight;
+    const p = sectionProgress(hist);
+    const a = ease(clamp(p / 0.22));
+    const maxLine = Math.min(vw * (isMobile() ? 0.42 : 0.55), 1100);
+    yLine.style.width = (40 + (maxLine - 40) * a) + 'px';
+    yR.style.backgroundPosition = `${100 - 100 * clamp((p - 0.05) / 0.2)}% 0`;
+    const b = clamp((p - 0.18) / 0.82);
+    const travel = hCards.offsetHeight + vh;
+    hCards.style.transform = `translate(-50%, ${vh - b * travel}px)`;
+  }
+
+  let ticking = false;
+  function onScroll() {
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(() => { updateHero(); updateHistory(); ticking = false; });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  onScroll();
+})();
+</script>
+</body>
+</html>
